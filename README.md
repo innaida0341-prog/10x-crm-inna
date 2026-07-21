@@ -31,7 +31,7 @@ A browser-based CRM (Customer Relationship Management) system built with vanilla
 
 ## Live Demo
 
-**Before submission:** replace this line with your working Vercel or Netlify URL.
+[Open 10X CRM](https://10x-crm-inna.vercel.app/)
 
 ## Test Account
 
