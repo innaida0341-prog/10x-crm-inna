@@ -4,6 +4,8 @@ let currentSearch = "";
 let currentSort = "newest";
 let currentDetailId = null;
 let currentEditingId = null;
+let callTimerInterval = null;
+let callTimerSeconds = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
@@ -355,6 +357,69 @@ function setupDetailsModal() {
       showToast(` Follow up: ${client.name}`, "success");
     }, 60000);
   });
+    document
+    .getElementById('call-timer-toggle')
+    .addEventListener('click', toggleCallTimer);
+
+  document
+    .getElementById('call-timer-reset')
+    .addEventListener('click', resetCallTimer);
+}
+function formatCallTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60)
+    .toString()
+    .padStart(2, '0');
+
+  const seconds = (totalSeconds % 60)
+    .toString()
+    .padStart(2, '0');
+
+  return `${minutes}:${seconds}`;
+}
+
+function updateCallTimerDisplay() {
+  document.getElementById('call-timer-display').textContent =
+    formatCallTime(callTimerSeconds);
+}
+
+function toggleCallTimer() {
+  const button = document.getElementById('call-timer-toggle');
+
+  if (callTimerInterval) {
+    clearInterval(callTimerInterval);
+    callTimerInterval = null;
+
+    button.textContent = 'Resume Call';
+    button.classList.remove('btn-danger');
+    button.classList.add('btn-success');
+    return;
+  }
+
+  callTimerInterval = setInterval(() => {
+    callTimerSeconds++;
+    updateCallTimerDisplay();
+  }, 1000);
+
+  button.textContent = 'Pause Call';
+  button.classList.remove('btn-success');
+  button.classList.add('btn-danger');
+}
+
+function resetCallTimer() {
+  const button = document.getElementById('call-timer-toggle');
+
+  if (callTimerInterval) {
+    clearInterval(callTimerInterval);
+  }
+
+  callTimerInterval = null;
+  callTimerSeconds = 0;
+
+  updateCallTimerDisplay();
+
+  button.textContent = 'Start Call';
+  button.classList.remove('btn-danger');
+  button.classList.add('btn-success');
 }
 
 function openDetails(id) {

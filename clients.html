@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>10X CRM — Clients</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <div class="app-layout">
     <aside class="sidebar">
@@ -103,7 +105,8 @@
     <div class="modal modal-wide">
       <div class="modal-header">
         <h2 id="det-name">Client Details</h2>
-        <button type="button" class="modal-close" data-close="details-modal" aria-label="Close client details dialog">×</button>
+        <button type="button" class="modal-close" data-close="details-modal"
+          aria-label="Close client details dialog">×</button>
       </div>
       <div id="det-body"></div>
       <h4 style="margin: 16px 0 10px;">Notes:</h4>
@@ -111,6 +114,17 @@
       <div class="note-input-row">
         <input type="text" class="form-control" id="note-input" placeholder="Write a note...">
         <button type="button" class="btn btn-primary" id="add-note-btn" style="width:auto;">Add note</button>
+      </div>
+      <div class="call-timer">
+        <span class="call-timer-display" id="call-timer-display">00:00</span>
+
+        <button type="button" class="btn btn-success" id="call-timer-toggle">
+          Start Call
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="call-timer-reset">
+          Reset
+        </button>
       </div>
       <button type="button" class="remind-btn" id="remind-btn">⏰ Remind me in 1 min</button>
     </div>
@@ -123,4 +137,5 @@
   <script src="js/data.js"></script>
   <script src="js/clients.js"></script>
 </body>
+
 </html>
