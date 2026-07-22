@@ -23,8 +23,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     showToast('Could not load dashboard data. Please try again.', 'error');
   }
 
-  renderStats();
+    renderStats();
+
+  window.addEventListener('storage', handleDashboardStorageChange);
 });
+
+function handleDashboardStorageChange(event) {
+  if (event.key !== STORAGE_KEYS.CLIENTS) return;
+
+  clientsState = getClients();
+  renderStats();
+
+  showToast('Dashboard updated from another tab', 'success');
+}
 
 function renderStats() {
   const clients = getClients();
