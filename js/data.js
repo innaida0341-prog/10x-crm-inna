@@ -88,7 +88,29 @@ function updateClientStatus(id, status) {
     saveClients(clientsState);
   }
 }
+function updateClient(id, updates) {
+  const index = clientsState.findIndex(client => client.id === id);
 
+  if (index === -1) return null;
+
+  const currentClient = clientsState[index];
+  const allowedStatuses = ['Lead', 'Contacted', 'Won', 'Lost'];
+
+  clientsState[index] = {
+    ...currentClient,
+    name: updates.name.trim(),
+    email: updates.email.trim().toLowerCase(),
+    phone: updates.phone ? updates.phone.trim() : '',
+    company: updates.company ? updates.company.trim() : '',
+    dealValue: Number(updates.dealValue),
+    status: allowedStatuses.includes(updates.status)
+      ? updates.status
+      : currentClient.status
+  };
+
+  saveClients(clientsState);
+  return clientsState[index];
+}
 function addNoteToClient(id, text) {
   const client = clientsState.find(c => c.id === id);
   if (client) {
@@ -121,7 +143,32 @@ async function postClientToAPI(clientData) {
   if (!res.ok) throw new Error(`Could not add client (${res.status})`);
   return res.json();
 }
+async function putClientToAPI(id, clientData) {
+  const nameParts = clientData.name.trim().split(/\s+/);
 
+  const res = await fetch(`${API_BASE}/users/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      firstName: nameParts[0],
+      lastName: nameParts.slice(1).join(' '),
+      email: clientData.email.trim().toLowerCase(),
+      phone: clientData.phone ? clientData.phone.trim() : '',
+      company: {
+        name: clientData.company ? clientData.company.trim() : ''
+      }
+    })
+  });
+
+  // DummyJSON does not preserve newly added users, so they can return 404.
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`Could not update client (${res.status})`);
+  }
+
+  if (res.status === 404) return clientData;
+
+  return res.json();
+}
 async function deleteClientFromAPI(id) {
   const res = await fetch(`${API_BASE}/users/${id}`, { method: 'DELETE' });
 

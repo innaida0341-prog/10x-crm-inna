@@ -53,7 +53,7 @@
   <div class="modal-overlay" id="add-modal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Add New Client</h2>
+        <h2 id="client-modal-title">Add New Client</h2>
         <button type="button" class="modal-close" data-close="add-modal" aria-label="Close add client dialog">×</button>
       </div>
       <form id="add-client-form" novalidate>
@@ -91,7 +91,9 @@
             <option value="Lost">Lost</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-primary">Add Client</button>
+        <button type="submit" class="btn btn-primary" id="client-form-submit">
+          Add Client
+        </button>
       </form>
     </div>
   </div>
