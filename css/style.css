@@ -488,6 +488,37 @@ body.light .auth-wrapper {
   text-transform: uppercase;
   margin-top: 4px;
 }
+.pipeline-progress {
+  height: 7px;
+  margin-top: 10px;
+  background: var(--bg-card);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pipeline-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.pipeline-progress-fill.lead {
+  background: var(--primary);
+}
+
+.pipeline-progress-fill.contacted {
+  background: var(--warning);
+}
+
+.pipeline-progress-fill.won {
+  background: var(--success);
+}
+
+.pipeline-progress-fill.lost {
+  background: var(--danger);
+}
 
 .client-row {
   display: flex;

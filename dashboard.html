@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>10X CRM — Dashboard</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <div class="app-layout">
     <aside class="sidebar">
@@ -50,10 +52,41 @@
         <div class="dashboard-card">
           <h3>Pipeline Overview</h3>
           <div class="pipeline-row">
-            <div class="pipeline-item"><div class="count" id="p-lead">0</div><div class="name">Lead</div></div>
-            <div class="pipeline-item"><div class="count" id="p-contacted">0</div><div class="name">Contacted</div></div>
-            <div class="pipeline-item"><div class="count" id="p-won">0</div><div class="name">Won</div></div>
-            <div class="pipeline-item"><div class="count" id="p-lost">0</div><div class="name">Lost</div></div>
+            <div class="pipeline-item">
+              <div class="count" id="p-lead">0</div>
+              <div class="name">Lead</div>
+              <div class="pipeline-progress" id="progress-lead" role="progressbar" aria-label="Lead clients"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="pipeline-progress-fill lead" id="bar-lead"></span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <div class="count" id="p-contacted">0</div>
+              <div class="name">Contacted</div>
+              <div class="pipeline-progress" id="progress-contacted" role="progressbar" aria-label="Contacted clients"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="pipeline-progress-fill contacted" id="bar-contacted"></span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <div class="count" id="p-won">0</div>
+              <div class="name">Won</div>
+              <div class="pipeline-progress" id="progress-won" role="progressbar" aria-label="Won clients"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="pipeline-progress-fill won" id="bar-won"></span>
+              </div>
+            </div>
+
+            <div class="pipeline-item">
+              <div class="count" id="p-lost">0</div>
+              <div class="name">Lost</div>
+              <div class="pipeline-progress" id="progress-lost" role="progressbar" aria-label="Lost clients"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="pipeline-progress-fill lost" id="bar-lost"></span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -73,4 +106,5 @@
   <script src="js/data.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
+
 </html>

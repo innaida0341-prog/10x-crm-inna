@@ -66,7 +66,30 @@ function renderStats() {
   document.getElementById('p-contacted').textContent = count('Contacted');
   document.getElementById('p-won').textContent = count('Won');
   document.getElementById('p-lost').textContent = count('Lost');
+  // Pipeline percentages
+  function updatePipelineProgress(status, progressId, barId) {
+    const statusCount = count(status);
 
+    const percentage = clients.length
+      ? Math.round((statusCount / clients.length) * 100)
+      : 0;
+
+    const progress = document.getElementById(progressId);
+    const bar = document.getElementById(barId);
+
+    progress.setAttribute('aria-valuenow', percentage);
+    progress.title = `${percentage}% of all clients`;
+    bar.style.width = `${percentage}%`;
+  }
+
+  updatePipelineProgress('Lead', 'progress-lead', 'bar-lead');
+  updatePipelineProgress(
+    'Contacted',
+    'progress-contacted',
+    'bar-contacted'
+  );
+  updatePipelineProgress('Won', 'progress-won', 'bar-won');
+  updatePipelineProgress('Lost', 'progress-lost', 'bar-lost');
   // Recent 5
   const recent = [...clients]
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
