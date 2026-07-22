@@ -8,7 +8,7 @@ A browser-based CRM (Customer Relationship Management) system built with vanilla
 - Protected routes with auth guard
 - Dashboard with live stats and clock
 - Clients list with search, filter, sort
-- Add / Delete clients (POST / DELETE to DummyJSON API)
+- Add / Edit / Delete clients (POST / PUT / DELETE with DummyJSON API)
 - Client details with notes and reminders
 - Profile editing and password change
 - Dark / Light theme toggle
@@ -20,7 +20,7 @@ A browser-based CRM (Customer Relationship Management) system built with vanilla
 - Vanilla JavaScript (ES6+)
 - DummyJSON API (https://dummyjson.com)
 - localStorage for state persistence
-- Deployment target: Vercel or Netlify
+- Deployment: Vercel
 
 ## How to Run
 
@@ -42,6 +42,31 @@ The app automatically creates this test account in every fresh browser:
 
 You can also register a separate account from the Sign Up page.
 
+## Recent Improvements
+
+- Validation errors disappear while the user corrects a field
+- Password strength indicator on the Sign Up page
+- Existing client information can be edited and saved
+- Dashboard updates when client data changes in another browser tab
+- Client details include a call duration timer
+- Pipeline statuses include visual percentage bars
+
+## Manual Testing
+
+| Area | Test | Result |
+|---|---|---|
+| Authentication | Register, log in, log out, and use the demo account | Passed |
+| Route protection | Open protected pages without a session | Passed |
+| Validation | Submit invalid login, signup, client, and profile forms | Passed |
+| Clients API | Load, add, edit, and delete clients | Passed |
+| Client tools | Search, filter, sort, notes, reminder, and call timer | Passed |
+| Dashboard | Statistics, recent clients, pipeline bars, and tab sync | Passed |
+| Persistence | Refresh the page after changing users or clients | Passed |
+| Responsive UI | Check desktop and mobile layouts | Passed |
+
+
+- Email: `demo@test.com`
+- Password: `demo1234`
 ## Credits
 
 Built by Inna for the 10X JavaScript final exam. AI tools were used for planning and code assistance; all generated code was reviewed, tested, and adapted for the PRD.
