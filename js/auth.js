@@ -175,7 +175,34 @@ function showError(inputEl, errorEl) {
   inputEl.classList.add('input-error');
   errorEl.classList.add('visible');
 }
+// Clear a field's validation error when the user edits it.
+function setupLiveErrorClearing() {
+  function clearFieldError(event) {
+    const field = event.target;
 
+    if (!field.matches('input, textarea, select')) return;
+
+    field.classList.remove('input-error');
+
+    const formGroup = field.closest('.form-group');
+
+    if (formGroup) {
+      formGroup.querySelectorAll('.error-text').forEach(error => {
+        error.classList.remove('visible');
+      });
+    }
+
+    const form = field.closest('form');
+    const loginError = form?.querySelector('#login-error');
+
+    if (loginError) {
+      loginError.classList.remove('visible');
+    }
+  }
+
+  document.addEventListener('input', clearFieldError);
+  document.addEventListener('change', clearFieldError);
+}
 // User/API values must be escaped before they are inserted with innerHTML.
 // Passwords are stored as plain text only because this is a backend-free learning project.
 // A real application must hash passwords securely on the server.
@@ -198,6 +225,9 @@ function getInitials(fullName) {
     .substring(0, 2)
     .toUpperCase();
 }
+
+// Enable live validation error clearing on every page.
+setupLiveErrorClearing();
 
 // Seed one evaluator-friendly account in every fresh browser.
 ensureDemoUser();
