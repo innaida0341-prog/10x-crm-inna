@@ -36,3 +36,26 @@
 **Result:** AI suggested CryptoJS library.
 **Decision:** Rejected — PRD says no libraries. I added a comment explaining that real applications hash passwords on the server.
 **Learned:** AI doesn't always know your constraints. Always evaluate suggestions against requirements.
+## Entry 6 — Final PRD audit and bug fixing
+
+**Goal:** Review the complete project against the exam PRD and identify missing or incorrect behavior.  
+**Tool:** ChatGPT (Codex)  
+**Prompt:** "Check my CRM project like an expert for the final exam. Fix incorrect parts or tell me which file and folder I need to change."  
+**Result:** Reviewed authentication, client management, API requests, localStorage, security, responsive design, and documentation. Added safer HTML rendering, API error handling, and a demo account.  
+**Learned:** A feature is not complete until it is tested against the original requirements.
+
+## Entry 7 — CRM usability improvements
+
+**Goal:** Add meaningful improvements without introducing frameworks or external libraries.  
+**Tool:** ChatGPT (Codex)  
+**Prompt:** "Suggest and implement real improvements for the remaining commits, and show exactly which files must be changed."  
+**Result:** Added live validation clearing, password strength feedback, client editing with PUT, Dashboard tab synchronization, a call timer, and pipeline progress bars.  
+**Learned:** Larger features are easier to implement safely when they are divided into small, testable steps.
+
+## Entry 8 — Git workflow and deployment
+
+**Goal:** Create meaningful commits and deploy only the intended project files.  
+**Tool:** ChatGPT (Codex)  
+**Prompt:** "Write the commits in order and explain which file I should add and push."  
+**Result:** Used file-specific `git add` commands, created descriptive commits, connected the GitHub repository to Vercel, and documented the live URL.  
+**Learned:** `git add` selects changes, `git commit` saves them locally, and `git push` uploads all unpushed commits.
