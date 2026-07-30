@@ -64,9 +64,6 @@ You can also register a separate account from the Sign Up page.
 | Persistence | Refresh the page after changing users or clients | Passed |
 | Responsive UI | Check desktop and mobile layouts | Passed |
 
-
-- Email: `demo@test.com`
-- Password: `demo1234`
 ## Credits
 
 Built by Inna for the 10X JavaScript final exam. AI tools were used for planning and code assistance; all generated code was reviewed, tested, and adapted for the PRD.

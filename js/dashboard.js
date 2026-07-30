@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     showToast('Could not load dashboard data. Please try again.', 'error');
   }
 
-    renderStats();
+  renderStats();
 
   window.addEventListener('storage', handleDashboardStorageChange);
 });
